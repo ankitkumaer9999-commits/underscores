@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+    <html lang="en" class="scroll-smooth">
+        <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ankit Kumar — Custom Voice-Mixed Underscore & Sonic Branding | b4 compositions</title>
+  <meta name="description" content="Custom, copyright-safe background music beds, video essay underscore, and sonic branding mixed specifically around spoken-word narration." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#f5f3ff',
+              100: '#ede9fe',
+              200: '#ddd6fe',
+              300: '#c4b5fd',
+              400: '#a78bfa',
+              500: '#8b5cf6',
+              600: '#7c3aed',
+              700: '#6d28d9',
+              800: '#5b21b6',
+              900: '#4c1d95',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Subtle glassmorphism and studio grid texture */
+    .studio-grid-light {
+      background-size: 36px 36px;
+      background-image: 
+        linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+    }
+    .dark .studio-grid-light {
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    }
+    .glass-card {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    @keyframes pulseBar {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar-active {
+      animation: pulseBar 0.85s ease-in-out infinite;
+      transform-origin: bottom;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0B0D12] dark:text-slate-100 font-sans antialiased studio-grid-light transition-colors duration-300 selection:bg-brand-500 selection:text-white">
+
+  <!-- Toast / Status Notification Banner (Replaces alert) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white/95 dark:bg-slate-900/95 px-4 py-3.5 shadow-xl glass-card transition-all duration-300">
+    <div class="flex items-start gap-3">
+      <span id="toast-dot" class="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-500"></span>
+      <div class="text-sm">
+        <p id="toast-title" class="font-semibold text-slate-900 dark:text-white">Notification</p>
+        <p id="toast-msg" class="mt-0.5 text-slate-600 dark:text-slate-300 text-xs leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/70 dark:border-slate-800/70 bg-white/80 dark:bg-[#0B0D12]/80 glass-card">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <!-- Brand -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-white dark:bg-brand-600 font-mono text-xs font-bold tracking-tighter shadow-sm group-hover:scale-105 transition-transform">
+          b4
+        </div>
+        <div>
+          <span class="block text-sm font-semibold tracking-tight text-slate-900 dark:text-white leading-none">Ankit Kumar</span>
+          <span class="block text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-1">b4 compositions • Creator Audio</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#mix-lab" class="hover:text-slate-900 dark:hover:text-white transition-colors">Voice-Mix Test</a>
+        <a href="#demos" class="hover:text-slate-900 dark:hover:text-white transition-colors">Underscore Demos</a>
+        <a href="#packages" class="hover:text-slate-900 dark:hover:text-white transition-colors">Packages</a>
+        <a href="#faq" class="hover:text-slate-900 dark:hover:text-white transition-colors">Licensing</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2.5">
+        <button id="theme-toggle" type="button" aria-label="Toggle Studio Theme" class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="icon-sun" class="hidden h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="icon-moon" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <a href="#free-demo" class="rounded-xl bg-slate-900 dark:bg-brand-600 px-4 py-2.5 text-xs sm:text-sm font-medium text-white shadow-sm hover:bg-slate-800 dark:hover:bg-brand-500 transition-all">
+          Free 60s Custom Test
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden pt-14 pb-16 sm:pt-20 sm:pb-24">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 text-center">
+        <!-- Status Pill -->
+        <div class="inline-flex items-center gap-2 rounded-full border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 px-3.5 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-300 shadow-sm mb-7">
+          <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>Available for YouTube Creators, Video Essayists &amp; Documentaries</span>
+        </div>
+
+        <h1 class="mx-auto max-w-4xl text-3xl sm:text-5xl lg:text-[54px] font-bold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
+          Custom, Voice-Mixed Background Music That Boosts Retention
+        </h1>
+
+        <p class="mx-auto mt-6 max-w-2xl text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+          Stop fighting repetitive stock loops or lowering volume sliders every 10 seconds. I compose exclusive, copyright-safe underscore carved around vocal frequencies so your narration stays crystal clear.
+        </p>
+
+        <!-- Primary CTAs -->
+        <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <a href="#demos" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-900 dark:bg-brand-600 px-6 py-3.5 text-sm font-semibold text-white shadow-md hover:bg-slate-800 dark:hover:bg-brand-500 transition-all">
+            <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+            </svg>
+            <span>Listen to Creator Demos</span>
+          </a>
+          <a href="#free-demo" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-300 dark:border-slate-700 bg-white/90 dark:bg-slate-900/90 px-6 py-3.5 text-sm font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+            <span>Hear It on Your Voice (Free 60s Demo)</span>
+          </a>
+        </div>
+
+        <!-- Trust & Deliverable Badges -->
+        <div class="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto">
+          <div class="rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/75 dark:bg-slate-900/60 p-3.5 text-left glass-card">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-brand-600 dark:text-brand-400">Clearance</p>
+            <p class="mt-1 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white">100% Content-ID Safe</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/75 dark:bg-slate-900/60 p-3.5 text-left glass-card">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-brand-600 dark:text-brand-400">Mix Pocket</p>
+            <p class="mt-1 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white">EQ-Carved for Speech</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/75 dark:bg-slate-900/60 p-3.5 text-left glass-card">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-brand-600 dark:text-brand-400">Deliverables</p>
+            <p class="mt-1 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white">Loops, Stems &amp; Cuts</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white/75 dark:bg-slate-900/60 p-3.5 text-left glass-card">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-brand-600 dark:text-brand-400">Speed</p>
+            <p class="mt-1 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white">48-Hour Turnaround</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Voiceover Mix Comparison Lab -->
+    <section id="mix-lab" class="py-12 sm:py-16">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6">
+        <div class="rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/85 p-6 sm:p-8 shadow-sm glass-card">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-200/70 dark:border-slate-800 pb-6">
+            <div>
+              <span class="inline-block rounded-lg bg-brand-50 dark:bg-brand-950/60 px-2.5 py-1 font-mono text-xs font-medium text-brand-700 dark:text-brand-300">
+                INTERACTIVE MIX LAB
+              </span>
+              <h2 class="mt-2 text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+                Why Voice-Carved Underscore Matters
+              </h2>
+              <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">
+                Toggle between an unmixed stock bed and a voice-carved mix (`-16 LUFS` with `1.8 kHz–3.5 kHz` vocal pocket).
+              </p>
+            </div>
+
+            <!-- Interactive Play / Stop for Mix Lab -->
+            <div class="flex items-center gap-2.5 shrink-0">
+              <button id="mixlab-play-btn" type="button" class="inline-flex items-center gap-2 rounded-2xl bg-slate-900 dark:bg-brand-600 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-800 dark:hover:bg-brand-500 transition-all shadow-sm">
+                <svg id="mixlab-play-icon" class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+                </svg>
+                <span id="mixlab-play-label">Test Live Mix</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Toggle Mode Switch + Live Visual Spectrum -->
+          <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-5 space-y-3">
+              <p class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">Select Mix Profile</p>
+              <div class="grid grid-cols-2 gap-2.5 rounded-2xl bg-slate-100 dark:bg-slate-950 p-1.5 border border-slate-200/70 dark:border-slate-800">
+                <button id="mode-unmixed" type="button" class="rounded-xl px-3.5 py-2.5 text-xs font-semibold text-slate-600 dark:text-slate-400 transition-all">
+                  Raw Stock Beat
+                </button>
+                <button id="mode-carved" type="button" class="rounded-xl bg-white dark:bg-slate-800 px-3.5 py-2.5 text-xs font-semibold text-slate-900 dark:text-white shadow-sm transition-all">
+                  Voice-Carved Bed
+                </button>
+              </div>
+
+              <div id="mixlab-description" class="rounded-2xl border border-emerald-200/70 dark:border-emerald-900/50 bg-emerald-50/70 dark:bg-emerald-950/20 p-4 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
+                <strong class="text-emerald-700 dark:text-emerald-400 block mb-1">Active: Voice-Carved Underscore (-16 LUFS)</strong>
+                Mid-range synths are gently dipped around speech frequencies while warm low-end pulse maintains momentum—zero vocal fatigue across 15+ minute video essays.
+              </div>
+            </div>
+
+            <!-- Live Canvas Visualizer -->
+            <div class="lg:col-span-7">
+              <div class="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-950 p-4 relative overflow-hidden">
+                <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-2">
+                  <span>SPECTRUM &amp; VOCAL POCKET (1.5kHz – 4kHz)</span>
+                  <span id="mixlab-status-badge" class="text-emerald-400">READY</span>
+                </div>
+                <div class="w-full h-36">
+                  <canvas id="mixlab-canvas" class="w-full h-full block rounded-xl"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categorized Creator Underscore Demos -->
+    <section id="demos" class="py-12 sm:py-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">
+              CURATED SHOWREEL
+            </span>
+            <h2 class="mt-1.5 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+              Categorized Creator Underscore
+            </h2>
+            <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-2xl">
+              Organized by editing use-case so you can audition the exact pacing your script needs. Every cue ships with full mix, seamless loop, and stripped stems.
+            </p>
+          </div>
+
+          <!-- Optional Custom Local Audio Preview Loader for Ankit -->
+          <div class="shrink-0">
+            <label class="cursor-pointer inline-flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shadow-sm">
+              <svg class="h-3.5 w-3.5 text-brand-600 dark:text-brand-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+              </svg>
+              <span>Load Your Own MP3/WAV</span>
+              <input id="custom-audio-upload" type="file" accept="audio/*" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Custom Uploaded Track Banner (Hidden until user selects a file) -->
+        <div id="custom-track-banner" class="hidden mb-6 rounded-2xl border border-brand-200 dark:border-brand-800 bg-brand-50/80 dark:bg-brand-950/40 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <button id="custom-track-play" type="button" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-600 text-white hover:bg-brand-500 transition-colors">
+              <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+              </svg>
+            </button>
+            <div>
+              <p class="text-xs font-mono uppercase text-brand-700 dark:text-brand-300">Loaded Studio Preview</p>
+              <p id="custom-track-name" class="text-sm font-semibold text-slate-900 dark:text-white">custom_track.mp3</p>
+            </div>
+          </div>
+          <audio id="custom-audio-element" controls class="h-9 w-full sm:w-72 rounded-lg"></audio>
+        </div>
+
+        <!-- 4 Demo Cards Grid -->
+        <div id="demo-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Cards populated cleanly by JS so audio synthesis & animations stay synced -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Packages & Licensing Section -->
+    <section id="packages" class="py-12 sm:py-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="font-mono text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">
+            CREATOR LICENSING &amp; PACKAGES
+          </span>
+          <h2 class="mt-1.5 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+            Simple, Lifetime Commercial Clearance
+          </h2>
+          <p class="mt-2.5 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+            Zero recurring subscriptions. Every delivery includes full monetization clearance across YouTube, Shorts, Reels, TikTok, and Podcasts.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Tier 1 -->
+          <div class="rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 p-6 sm:p-7 flex flex-col justify-between glass-card">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="rounded-lg bg-slate-100 dark:bg-slate-800 px-2.5 py-1 font-mono text-xs font-medium text-slate-700 dark:text-slate-300">
+                  NON-EXCLUSIVE
+                </span>
+                <span class="font-mono text-xs text-slate-500">Instant Delivery</span>
+              </div>
+              <h3 class="mt-4 text-lg font-bold text-slate-900 dark:text-white">Ready-Made Creator Kit</h3>
+              <div class="mt-2 flex items-baseline gap-1">
+                <span class="text-3xl font-bold text-slate-900 dark:text-white">$25</span>
+                <span class="text-xs text-slate-500">/ pack</span>
+              </div>
+              <p class="mt-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Immediate voice-safe underscore pack ready to drop straight into your timeline.
+              </p>
+              <ul class="mt-5 space-y-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                <li class="flex items-center gap-2.5">
+                  <span class="text-emerald-500 font-bold">✓</span> Full Mix + Seamless Loop Version
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="text-emerald-500 font-bold">✓</span> Light / Stripped Bed for Quiet Speech
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="text-emerald-500 font-bold">✓</span> 15s &amp; 30s Intro / Outro Cuts
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="text-emerald-500 font-bold">✓</span> 24-Bit WAV + 320kbps MP3
+                </li>
+              </ul>
+            </div>
+            <button type="button" data-select-package="Ready-Made Creator Kit ($25)" class="select-pkg-btn mt-7 w-full rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 py-3 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
+              Request Creator Kit
+            </button>
+          </div>
+
+          <!-- Tier 2 (Featured) -->
+          <div class="rounded-3xl border-2 border-brand-600 dark:border-brand-500 bg-white dark:bg-slate-900 p-6 sm:p-7 flex flex-col justify-between shadow-lg relative">
+            <div class="absolute -top-3.5 right-6 rounded-full bg-brand-600 px-3 py-1 font-mono text-[11px] font-semibold text-white shadow-sm">
+              MOST POPULAR
+            </div>
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="rounded-lg bg-brand-50 dark:bg-brand-950/70 px-2.5 py-1 font-mono text-xs font-medium text-brand-700 dark:text-brand-300">
+                  100% EXCLUSIVE
+                </span>
+                <span class="font-mono text-xs text-slate-500">48h Turnaround</span>
+              </div>
+              <h3 class="mt-4 text-lg font-bold text-slate-900 dark:text-white">Custom Channel Underscore</h3>
+              <div class="mt-2 flex items-baseline gap-1">
+                <span class="text-3xl font-bold text-slate-900 dark:text-white">$75</span>
+                <span class="text-xs text-slate-500">/ exclusive buyout</span>
+              </div>
+              <p class="mt-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Composed specifically to your voice cadence and channel mood—nobody else can ever license it.
+              </p>
+              <ul class="mt-5 space-y-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                <li class="flex items-center gap-2.5">
+                  <span class="text-brand-600 dark:text-brand-400 font-bold">✓</span> Custom-scored around your voiceover
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="text-brand-600 dark:text-brand-400 font-bold">✓</span> Full Track + Seamless Loop + Stripped Bed
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="text-brand-600 dark:text-brand-400 font-bold">✓</span> Individual Stems (Bass, Pad, Piano, Pulse)
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="text-brand-600 dark:text-brand-400 font-bold">✓</span> 2 Revisions + Full Exclusive Rights
+                </li>
+              </ul>
+            </div>
+            <button type="button" data-select-package="Custom Channel Underscore ($75 - Exclusive)" class="select-pkg-btn mt-7 w-full rounded-2xl bg-slate-900 dark:bg-brand-600 py-3 text-xs sm:text-sm font-semibold text-white hover:bg-slate-800 dark:hover:bg-brand-500 transition-colors shadow-sm">
+              Book Exclusive Underscore
+            </button>
+          </div>
+
+          <!-- Tier 3 -->
+          <div class="rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 p-6 sm:p-7 flex flex-col justify-between glass-card">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="rounded-lg bg-slate-100 dark:bg-slate-800 px-2.5 py-1 font-mono text-xs font-medium text-slate-700 dark:text-slate-300">
+                  COMPLETE BRANDING
+                </span>
+                <span class="font-mono text-xs text-slate-500">3–4 Days</span>
+              </div>
+              <h3 class="mt-4 text-lg font-bold text-slate-900 dark:text-white">Full Sonic Identity Pack</h3>
+              <div class="mt-2 flex items-baseline gap-1">
+                <span class="text-3xl font-bold text-slate-900 dark:text-white">$150</span>
+                <span class="text-xs text-slate-500">/ complete suite</span>
+              </div>
+              <p class="mt-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                A complete proprietary audio toolkit for flagship series, documentaries, or channel rebrands.
+              </p>
+              <ul class="mt-5 space-y-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                <li class="flex items-center gap-2.5">
+                  <span class="text-emerald-500 font-bold">✓</span> Signature Intro &amp; Outro Logo Stings
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="text-emerald-500 font-bold">✓</span> Main Essay Bed + Tension/Reveal Cue
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="text-emerald-500 font-bold">✓</span> Subtle Transition Swells &amp; Chapter Hits
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="text-emerald-500 font-bold">✓</span> Full Stems + Worldwide Commercial Buyout
+                </li>
+              </ul>
+            </div>
+            <button type="button" data-select-package="Full Sonic Identity Pack ($150)" class="select-pkg-btn mt-7 w-full rounded-2xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 py-3 text-xs sm:text-sm font-semibold text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
+              Inquire Sonic Identity
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Low-Friction Free 60s Custom Test Form -->
+    <section id="free-demo" class="py-12 sm:py-16">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6">
+        <div class="rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-slate-900/90 p-6 sm:p-10 shadow-sm glass-card">
+          <div class="max-w-2xl">
+            <span class="inline-block rounded-lg bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-1 font-mono text-xs font-medium text-emerald-700 dark:text-emerald-300">
+              ZERO-RISK PROOF OF CONCEPT
+            </span>
+            <h2 class="mt-2.5 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+              Hear It on Your Own Voice — Free 60s Custom Test
+            </h2>
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Send a link to a recent upload or a 60-second raw voiceover clip. I'll compose and mix a custom underscore snippet around your actual voice within 48 hours—no commitment required.
+            </p>
+          </div>
+
+          <form id="demo-request-form" class="mt-8 space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="creator-name" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Your Name / Channel Name *</label>
+                <input id="creator-name" name="creatorName" type="text" required placeholder="e.g., Alex • FrameByFrame" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:border-brand-500 focus:outline-none" />
+              </div>
+              <div>
+                <label for="creator-contact" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Email or Discord / Instagram Handle *</label>
+                <input id="creator-contact" name="creatorContact" type="text" required placeholder="alex@channel.com or @alexedits" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:border-brand-500 focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="package-select" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">What Are You Looking For?</label>
+                <select id="package-select" name="packageType" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:border-brand-500 focus:outline-none">
+                  <option value="Free 60s Custom Voiceover Demo">Free 60s Custom Voiceover Demo</option>
+                  <option value="Ready-Made Creator Kit ($25)">Ready-Made Creator Kit ($25)</option>
+                  <option value="Custom Channel Underscore ($75 - Exclusive)">Custom Channel Underscore ($75 - Exclusive)</option>
+                  <option value="Full Sonic Identity Pack ($150)">Full Sonic Identity Pack ($150)</option>
+                </select>
+              </div>
+              <div>
+                <label for="voice-link" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">YouTube Video or Raw Voice Clip Link</label>
+                <input id="voice-link" name="voiceLink" type="url" placeholder="https://youtube.com/... or Google Drive link" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:border-brand-500 focus:outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <label for="mood-notes" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Pacing, Mood, or Reference Notes</label>
+              <textarea id="mood-notes" name="moodNotes" rows="3" placeholder="e.g., Calm, reflective video essay bed similar to Vox / Lemmino, subtle pulse without drums..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:border-brand-500 focus:outline-none"></textarea>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+              <p class="text-xs text-slate-500 dark:text-slate-400">
+                Typical response time: under 12 hours • Delivered as WAV + MP3
+              </p>
+              <button type="submit" class="w-full sm:w-auto rounded-2xl bg-slate-900 dark:bg-brand-600 px-7 py-3.5 text-sm font-semibold text-white hover:bg-slate-800 dark:hover:bg-brand-500 transition-all shadow-sm">
+                Generate &amp; Send Brief
+              </button>
+            </div>
+          </form>
+
+          <!-- Confirmation & Copy-to-Clipboard Brief Box (Shown on submit) -->
+          <div id="brief-confirmation" class="hidden mt-6 rounded-2xl border border-emerald-300/80 dark:border-emerald-800 bg-emerald-50/80 dark:bg-emerald-950/30 p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="text-sm font-bold text-emerald-900 dark:text-emerald-300">Project Brief Ready!</h3>
+                <p class="text-xs text-emerald-800 dark:text-emerald-200/80 mt-0.5">
+                  Copy your formatted brief below or open it directly in your email client to send to Ankit Kumar.
+                </p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="copy-brief-btn" type="button" class="rounded-xl bg-emerald-700 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-600 transition-colors">
+                  Copy Brief
+                </button>
+                <a id="mailto-brief-link" href="#" class="rounded-xl border border-emerald-700/40 bg-white dark:bg-slate-900 px-3.5 py-2 text-xs font-semibold text-emerald-900 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-slate-800 transition-colors">
+                  Open in Mail App
+                </a>
+              </div>
+            </div>
+            <pre id="brief-preview-text" class="mt-3 rounded-xl bg-white/90 dark:bg-slate-950 p-3.5 font-mono text-xs text-slate-700 dark:text-slate-300 overflow-x-auto border border-emerald-200 dark:border-emerald-900/60"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Licensing FAQ -->
+    <section id="faq" class="py-10 sm:py-14">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-6">Creator Licensing &amp; Workflow FAQ</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 p-5">
+            <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Will I ever get a YouTube Content ID claim?</h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              No. All tracks are 100% original compositions by Ankit Kumar (b4 compositions) and are never registered with aggressive Content ID fingerprinters that block creator monetization.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white/80 dark:bg-slate-900/70 p-5">
+            <h3 class="text-sm font-semibold text-slate-900 dark:text-white">Can I use the music on Reels, TikTok &amp; Podcasts?</h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Yes. Unlike standard YouTube Audio Library tracks, every package grants cross-platform monetization rights for YouTube long-form, Shorts, Instagram Reels, TikTok, and podcasts.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 py-8 mt-8">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-2.5">
+        <span class="font-mono font-bold text-slate-800 dark:text-slate-200">b4 compositions</span>
+        <span>•</span>
+        <span>© <span id="year-span"></span> Ankit Kumar. All rights reserved.</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="#demos" class="hover:text-slate-900 dark:hover:text-white transition-colors">Demos</a>
+        <a href="#mix-lab" class="hover:text-slate-900 dark:hover:text-white transition-colors">Voice-Mix Lab</a>
+        <a href="#free-demo" class="hover:text-slate-900 dark:hover:text-white transition-colors">Request 60s Test</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Set current year
+    document.getElementById('year-span').textContent = new Date().getFullYear();
+
+    // Theme Toggle Logic
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const iconSun = document.getElementById('icon-sun');
+    const iconMoon = document.getElementById('icon-moon');
+    const htmlEl = document.documentElement;
+
+    function updateThemeIcons() {
+      const isDark = htmlEl.classList.contains('dark');
+      iconSun.classList.toggle('hidden', !isDark);
+      iconMoon.classList.toggle('hidden', isDark);
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      updateThemeIcons();
+    });
+
+    // Toast Helper (Never uses alert)
+    let toastTimer = null;
+    function showToast(title, msg, isError = false) {
+      const box = document.getElementById('toast-box');
+      const dot = document.getElementById('toast-dot');
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-msg').textContent = msg;
+      dot.className = `mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${isError ? 'bg-rose-500' : 'bg-emerald-500'}`;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 4200);
+    }
+
+    // =========================================================================
+    // Web Audio API Synthesizer Engine for Instant In-Browser Underscore Previews
+    // =========================================================================
+    let audioCtx = null;
+    let activeDemoId = null;
+    let demoInterval = null;
+    let masterGain = null;
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function stopAllSynthAudio() {
+      if (demoInterval) {
+        clearInterval(demoInterval);
+        demoInterval = null;
+      }
+      if (masterGain && audioCtx) {
+        try {
+          masterGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.08);
+        } catch (e) {}
+      }
+      activeDemoId = null;
+      updateDemoCardUI();
+    }
+
+    const demoTracks = [
+      {
+        id: 'essay-bed',
+        title: 'Video Essay & Documentary Bed',
+        tag: 'VOICE-SAFE • LOOPABLE',
+        bpm: 84,
+        mood: 'Reflective / Analytical • Calm forward pulse carved for narration',
+        bestFor: 'Filmalysis / Vox style essays, breakdowns & long-form explainers',
+        chords: [
+          [174.61, 220.00, 261.63, 329.63], // Fmaj7
+          [146.83, 220.00, 261.63, 329.63], // Dm9
+          [130.81, 196.00, 246.94, 293.66], // Cmaj9
+          [164.81, 196.00, 246.94, 293.66], // Em7
+        ],
+        style: 'pulse'
+      },
+      {
+        id: 'tension-build',
+        title: 'Investigation & Reveal Build',
+        tag: 'MOMENTUM • SUSPENSE',
+        bpm: 112,
+        mood: 'Driving low-mid synth pulse with escalating harmonic tension',
+        bestFor: 'Plot twists, tech benchmarks, mystery reveals & high-stakes pacing',
+        chords: [
+          [110.00, 164.81, 220.00, 261.63], // Am
+          [116.54, 174.61, 233.08, 293.66], // Bbmaj7
+          [98.00, 146.83, 196.00, 233.08],  // Gm
+          [110.00, 164.81, 207.65, 246.94], // E/A tension
+        ],
+        style: 'driving'
+      },
+      {
+        id: 'emotional-piano',
+        title: 'Wistful & Intimate Felt Piano',
+        tag: 'STORYTELLING • EMOTIONAL',
+        bpm: 72,
+        mood: 'Warm, unhurried piano voicings with soft nostalgic ache',
+        bestFor: 'Character arcs, personal stories, dramatic turns & outro reflections',
+        chords: [
+          [196.00, 233.08, 293.66, 349.23], // Gm7
+          [155.56, 233.08, 293.66, 392.00], // Ebmaj7
+          [130.81, 196.00, 233.08, 311.13], // Cm7
+          [146.83, 220.00, 261.63, 329.63], // D7sus/alt feel
+        ],
+        style: 'piano'
+      },
+      {
+        id: 'uplifting-horizon',
+        title: 'Uplifting Cinematic Horizon',
+        tag: 'HOPEFUL • TRIUMPHANT',
+        bpm: 92,
+        mood: 'Wide, resolute major chords with inspiring harmonic lift',
+        bestFor: 'Breakthrough conclusions, channel trailers & inspiring outro swells',
+        chords: [
+          [130.81, 196.00, 261.63, 329.63], // C
+          [110.00, 164.81, 220.00, 293.66], // Am11
+          [174.61, 220.00, 261.63, 329.63], // Fmaj7
+          [196.00, 246.94, 293.66, 392.00], // G6
+        ],
+        style: 'swell'
+      }
+    ];
+
+    function playSynthStep(track, stepIndex) {
+      if (!audioCtx || !masterGain) return;
+      const now = audioCtx.currentTime;
+      const chord = track.chords[Math.floor(stepIndex / 4) % track.chords.length];
+      const beatInBar = stepIndex % 4;
+
+      // Warm Pad / Chord Sustain on beat 0
+      if (beatInBar === 0) {
+        chord.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          const filter = audioCtx.createBiquadFilter();
+
+          osc.type = track.style === 'driving' ? 'sawtooth' : 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(track.style === 'driving' ? 680 : 540, now);
+
+          const peak = track.style === 'piano' ? 0.055 : 0.045;
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(peak / (idx === 0 ? 0.8 : 1.2), now + 0.18);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(masterGain);
+
+          osc.start(now);
+          osc.stop(now + 2.3);
+        });
+      }
+
+      // Subtle rhythmic pulse or melodic top note
+      const pulseOsc = audioCtx.createOscillator();
+      const pulseGain = audioCtx.createGain();
+      const pulseFilter = audioCtx.createBiquadFilter();
+
+      const noteFreq = track.style === 'driving'
+        ? chord[beatInBar % chord.length] * 0.5
+        : chord[(beatInBar + 1) % chord.length] * 2;
+
+      pulseOsc.type = track.style === 'piano' ? 'sine' : 'triangle';
+      pulseOsc.frequency.setValueAtTime(noteFreq, now);
+
+      pulseFilter.type = 'lowpass';
+      pulseFilter.frequency.setValueAtTime(track.style === 'driving' ? 920 : 760, now);
+
+      const pulseVol = track.style === 'piano' && beatInBar % 2 !== 0 ? 0.015 : 0.038;
+      pulseGain.gain.setValueAtTime(0.0001, now);
+      pulseGain.gain.linearRampToValueAtTime(pulseVol, now + 0.03);
+      pulseGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+
+      pulseOsc.connect(pulseFilter);
+      pulseFilter.connect(pulseGain);
+      pulseGain.connect(masterGain);
+
+      pulseOsc.start(now);
+      pulseOsc.stop(now + 0.5);
+    }
+
+    function toggleDemoTrack(trackId) {
+      // Stop Mix Lab if running
+      if (isMixLabPlaying) stopMixLab();
+
+      if (activeDemoId === trackId) {
+        stopAllSynthAudio();
+        return;
+      }
+
+      stopAllSynthAudio();
+      ensureAudioContext();
+
+      const track = demoTracks.find(t => t.id === trackId);
+      if (!track) return;
+
+      masterGain = audioCtx.createGain();
+      masterGain.gain.setValueAtTime(0.85, audioCtx.currentTime);
+      masterGain.connect(audioCtx.destination);
+
+      activeDemoId = trackId;
+      updateDemoCardUI();
+
+      let step = 0;
+      const stepMs = (60 / track.bpm) * 1000;
+      playSynthStep(track, step++);
+      demoInterval = setInterval(() => {
+        playSynthStep(track, step++);
+      }, stepMs);
+    }
+
+    // Render 4 Demo Cards
+    const demoGrid = document.getElementById('demo-cards-grid');
+    demoTracks.forEach((track) => {
+      const card = document.createElement('div');
+      card.className = 'rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 p-5 sm:p-6 shadow-sm glass-card flex flex-col justify-between transition-all hover:border-brand-300 dark:hover:border-brand-700';
+      card.innerHTML = `
+        <div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="rounded-lg bg-slate-100 dark:bg-slate-800 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 dark:text-slate-300">
+              ${track.tag}
+            </span>
+            <span class="font-mono text-xs text-slate-500">${track.bpm} BPM</span>
+          </div>
+
+          <div class="mt-4 flex items-center gap-3.5">
+            <button type="button" data-demo-btn="${track.id}" class="demo-play-btn flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-slate-900 dark:bg-brand-600 text-white hover:bg-slate-800 dark:hover:bg-brand-500 transition-all shadow-sm" aria-label="Play ${track.title}">
+              <svg class="h-5 w-5 play-svg" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+              </svg>
+              <svg class="h-5 w-5 pause-svg hidden" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M5.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75A.75.75 0 007.25 3h-1.5zm7 0a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75a.75.75 0 00-.75-.75h-1.5z" />
+              </svg>
+            </button>
+
+            <div class="min-w-0 flex-1">
+              <h3 class="text-base font-bold text-slate-900 dark:text-white truncate">${track.title}</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">${track.mood}</p>
+            </div>
+          </div>
+
+          <!-- Animated Waveform Bars -->
+          <div data-wave-container="${track.id}" class="mt-4 flex items-end gap-1 h-9 px-2 py-1.5 rounded-xl bg-slate-100/80 dark:bg-slate-950/80 border border-slate-200/60 dark:border-slate-800/80">
+            ${Array.from({ length: 28 }).map((_, i) => {
+              const baseH = 25 + ((i * 19) % 65);
+              return `<span class="wave-bar flex-1 rounded-full bg-slate-400/70 dark:bg-slate-600 transition-all" style="height:${baseH}%; animation-delay:${(i % 7) * 0.11}s"></span>`;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="mt-4 pt-3.5 border-t border-slate-200/60 dark:border-slate-800/70 flex items-center justify-between gap-2 text-xs">
+          <span class="text-slate-600 dark:text-slate-400 truncate"><strong class="text-slate-800 dark:text-slate-200">Best for:</strong> ${track.bestFor}</span>
+        </div>
+      `;
+      demoGrid.appendChild(card);
+    });
+
+    function updateDemoCardUI() {
+      document.querySelectorAll('.demo-play-btn').forEach(btn => {
+        const id = btn.getAttribute('data-demo-btn');
+        const isPlaying = id === activeDemoId;
+        btn.querySelector('.play-svg').classList.toggle('hidden', isPlaying);
+        btn.querySelector('.pause-svg').classList.toggle('hidden', !isPlaying);
+
+        const waveBox = document.querySelector(`[data-wave-container="${id}"]`);
+        if (waveBox) {
+          waveBox.querySelectorAll('.wave-bar').forEach(bar => {
+            if (isPlaying) {
+              bar.classList.add('eq-bar-active', 'bg-brand-600', 'dark:bg-brand-400');
+              bar.classList.remove('bg-slate-400/70', 'dark:bg-slate-600');
+            } else {
+              bar.classList.remove('eq-bar-active', 'bg-brand-600', 'dark:bg-brand-400');
+              bar.classList.add('bg-slate-400/70', 'dark:bg-slate-600');
+            }
+          });
+        }
+      });
+    }
+
+    demoGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('.demo-play-btn');
+      if (btn) {
+        toggleDemoTrack(btn.getAttribute('data-demo-btn'));
+      }
+    });
+
+    // =========================================================================
+    // Custom Local MP3/WAV Uploader for Live Portfolio Testing
+    // =========================================================================
+    const uploadInput = document.getElementById('custom-audio-upload');
+    const customBanner = document.getElementById('custom-track-banner');
+    const customNameEl = document.getElementById('custom-track-name');
+    const customAudioEl = document.getElementById('custom-audio-element');
+    const customPlayBtn = document.getElementById('custom-track-play');
+
+    uploadInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      stopAllSynthAudio();
+      if (isMixLabPlaying) stopMixLab();
+
+      const url = URL.createObjectURL(file);
+      customAudioEl.src = url;
+      customNameEl.textContent = file.name;
+      customBanner.classList.remove('hidden');
+      customAudioEl.play().catch(() => {});
+      showToast('Track Loaded', `Previewing "${file.name}" directly in your browser.`);
+    });
+
+    customPlayBtn.addEventListener('click', () => {
+      if (customAudioEl.paused) {
+        customAudioEl.play();
+      } else {
+        customAudioEl.pause();
+      }
+    });
+
+    // =========================================================================
+    // Interactive Voiceover Mix Comparison Lab (Web Audio + Responsive Canvas)
+    // =========================================================================
+    let isMixLabPlaying = false;
+    let mixMode = 'carved'; // 'carved' | 'unmixed'
+    let mixLabTimer = null;
+    let mixLabEQFilter = null;
+    let mixLabGain = null;
+    let mixAnimFrame = null;
+
+    const modeUnmixedBtn = document.getElementById('mode-unmixed');
+    const modeCarvedBtn = document.getElementById('mode-carved');
+    const mixLabDesc = document.getElementById('mixlab-description');
+    const mixLabPlayBtn = document.getElementById('mixlab-play-btn');
+    const mixLabPlayLabel = document.getElementById('mixlab-play-label');
+    const mixLabStatus = document.getElementById('mixlab-status-badge');
+    const mixCanvas = document.getElementById('mixlab-canvas');
+    const mixCtx = mixCanvas.getContext('2d');
+
+    function setMixMode(newMode) {
+      mixMode = newMode;
+      const isCarved = mixMode === 'carved';
+
+      modeCarvedBtn.className = isCarved
+        ? 'rounded-xl bg-white dark:bg-slate-800 px-3.5 py-2.5 text-xs font-semibold text-slate-900 dark:text-white shadow-sm transition-all'
+        : 'rounded-xl px-3.5 py-2.5 text-xs font-semibold text-slate-600 dark:text-slate-400 transition-all';
+
+      modeUnmixedBtn.className = !isCarved
+        ? 'rounded-xl bg-white dark:bg-slate-800 px-3.5 py-2.5 text-xs font-semibold text-slate-900 dark:text-white shadow-sm transition-all'
+        : 'rounded-xl px-3.5 py-2.5 text-xs font-semibold text-slate-600 dark:text-slate-400 transition-all';
+
+      if (isCarved) {
+        mixLabDesc.className = 'rounded-2xl border border-emerald-200/70 dark:border-emerald-900/50 bg-emerald-50/70 dark:bg-emerald-950/20 p-4 text-xs leading-relaxed text-slate-700 dark:text-slate-300';
+        mixLabDesc.innerHTML = `<strong class="text-emerald-700 dark:text-emerald-400 block mb-1">Active: Voice-Carved Underscore (-16 LUFS)</strong>Mid-range synths are gently dipped around speech frequencies while warm low-end pulse maintains momentum—zero vocal fatigue across 15+ minute video essays.`;
+      } else {
+        mixLabDesc.className = 'rounded-2xl border border-amber-200/80 dark:border-amber-900/50 bg-amber-50/70 dark:bg-amber-950/20 p-4 text-xs leading-relaxed text-slate-700 dark:text-slate-300';
+        mixLabDesc.innerHTML = `<strong class="text-amber-700 dark:text-amber-400 block mb-1">Active: Unmixed Stock Beat (-9 LUFS)</strong>Bright upper-mid frequencies clash directly with spoken consonants (1.5kHz–4kHz), forcing viewers to strain or click off early.`;
+      }
+
+      if (audioCtx && mixLabEQFilter && mixLabGain) {
+        const now = audioCtx.currentTime;
+        mixLabEQFilter.gain.setTargetAtTime(isCarved ? -11 : 4, now, 0.08);
+        mixLabGain.gain.setTargetAtTime(isCarved ? 0.55 : 0.95, now, 0.08);
+      }
+    }
+
+    modeUnmixedBtn.addEventListener('click', () => setMixMode('unmixed'));
+    modeCarvedBtn.addEventListener('click', () => setMixMode('carved'));
+
+    function playMixLabStep(step) {
+      if (!audioCtx || !mixLabEQFilter) return;
+      const now = audioCtx.currentTime;
+      const chords = [
+        [174.61, 220.00, 261.63, 329.63],
+        [146.83, 220.00, 261.63, 329.63],
+        [130.81, 196.00, 246.94, 293.66],
+        [164.81, 196.00, 246.94, 293.66],
+      ];
+      const chord = chords[Math.floor(step / 4) % chords.length];
+
+      // Music bed layer
+      if (step % 4 === 0) {
+        chord.forEach((f) => {
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(f, now);
+
+          const lp = audioCtx.createBiquadFilter();
+          lp.type = 'lowpass';
+          lp.frequency.setValueAtTime(1600, now);
+
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(0.035, now + 0.12);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 2.1);
+
+          osc.connect(lp);
+          lp.connect(g);
+          g.connect(mixLabEQFilter);
+          osc.start(now);
+          osc.stop(now + 2.2);
+        });
+      }
+
+      // Simulated warm vocal cadence tone (around 220Hz + formant at 2.2kHz) so user hears vocal clarity contrast
+      if (step % 2 === 0) {
+        const vOsc = audioCtx.createOscillator();
+        const vGain = audioCtx.createGain();
+        const vBand = audioCtx.createBiquadFilter();
+
+        vOsc.type = 'triangle';
+        vOsc.frequency.setValueAtTime(step % 4 === 0 ? 196 : 220, now);
+
+        vBand.type = 'peaking';
+        vBand.frequency.setValueAtTime(2400, now);
+        vBand.gain.setValueAtTime(6, now);
+
+        vGain.gain.setValueAtTime(0.0001, now);
+        vGain.gain.linearRampToValueAtTime(0.065, now + 0.05);
+        vGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
+
+        vOsc.connect(vBand);
+        vBand.connect(vGain);
+        vGain.connect(audioCtx.destination);
+        vOsc.start(now);
+        vOsc.stop(now + 0.45);
+      }
+    }
+
+    function startMixLab() {
+      stopAllSynthAudio();
+      ensureAudioContext();
+
+      mixLabEQFilter = audioCtx.createBiquadFilter();
+      mixLabEQFilter.type = 'peaking';
+      mixLabEQFilter.frequency.setValueAtTime(2400, audioCtx.currentTime);
+      mixLabEQFilter.Q.setValueAtTime(1.1, audioCtx.currentTime);
+      mixLabEQFilter.gain.setValueAtTime(mixMode === 'carved' ? -11 : 4, audioCtx.currentTime);
+
+      mixLabGain = audioCtx.createGain();
+      mixLabGain.gain.setValueAtTime(mixMode === 'carved' ? 0.55 : 0.95, audioCtx.currentTime);
+
+      mixLabEQFilter.connect(mixLabGain);
+      mixLabGain.connect(audioCtx.destination);
+
+      isMixLabPlaying = true;
+      mixLabPlayLabel.textContent = 'Stop Mix Test';
+      mixLabStatus.textContent = 'LIVE AUDIO';
+
+      let step = 0;
+      playMixLabStep(step++);
+      mixLabTimer = setInterval(() => playMixLabStep(step++), 580);
+    }
+
+    function stopMixLab() {
+      isMixLabPlaying = false;
+      clearInterval(mixLabTimer);
+      mixLabTimer = null;
+      mixLabPlayLabel.textContent = 'Test Live Mix';
+      mixLabStatus.textContent = 'READY';
+    }
+
+    mixLabPlayBtn.addEventListener('click', () => {
+      if (isMixLabPlaying) {
+        stopMixLab();
+      } else {
+        startMixLab();
+      }
+    });
+
+    // Responsive Spectrum Canvas Drawing
+    function resizeMixCanvas() {
+      const rect = mixCanvas.parentElement.getBoundingClientRect();
+      mixCanvas.width = Math.max(280, Math.floor(rect.width));
+      mixCanvas.height = Math.max(120, Math.floor(rect.height));
+    }
+
+    function drawMixSpectrum(time) {
+      const w = mixCanvas.width;
+      const h = mixCanvas.height;
+      mixCtx.clearRect(0, 0, w, h);
+
+      // Highlight Vocal Presence Zone (1.5kHz - 4kHz)
+      const zoneX = w * 0.44;
+      const zoneW = w * 0.28;
+      mixCtx.fillStyle = mixMode === 'carved' ? 'rgba(16, 185, 129, 0.12)' : 'rgba(245, 158, 11, 0.14)';
+      mixCtx.fillRect(zoneX, 0, zoneW, h);
+
+      mixCtx.strokeStyle = mixMode === 'carved' ? 'rgba(16, 185, 129, 0.45)' : 'rgba(245, 158, 11, 0.45)';
+      mixCtx.setLineDash([4, 4]);
+      mixCtx.strokeRect(zoneX, 1, zoneW, h - 2);
+      mixCtx.setLineDash([]);
+
+      // Draw Spectrum Bars
+      const bars = 42;
+      const gap = 3;
+      const barW = (w - gap * (bars - 1)) / bars;
+      const t = time * 0.004;
+
+      for (let i = 0; i < bars; i++) {
+        const norm = i / bars;
+        const inVocalPocket = norm >= 0.44 && norm <= 0.72;
+        const activity = isMixLabPlaying ? (0.45 + 0.45 * Math.sin(t + i * 0.45) * Math.cos(t * 0.7 - i * 0.2)) : 0.14;
+
+        let heightFactor = activity * (1 - norm * 0.35);
+        if (inVocalPocket) {
+          heightFactor *= mixMode === 'carved' ? 0.38 : 1.15;
+        }
+
+        const barH = Math.max(6, Math.min(h - 14, heightFactor * h));
+        const x = i * (barW + gap);
+        const y = h - barH;
+
+        if (inVocalPocket) {
+          mixCtx.fillStyle = mixMode === 'carved' ? '#10b981' : '#f59e0b';
+        } else {
+          mixCtx.fillStyle = '#8b5cf6';
+        }
+
+        mixCtx.beginPath();
+        mixCtx.roundRect(x, y, barW, barH, 3);
+        mixCtx.fill();
+      }
+
+      mixAnimFrame = requestAnimationFrame(drawMixSpectrum);
+    }
+
+    window.addEventListener('resize', resizeMixCanvas);
+    window.addEventListener('load', () => {
+      resizeMixCanvas();
+      drawMixSpectrum(0);
+    });
+
+    // =========================================================================
+    // Package Selection & Project Brief Form Handling
+    // =========================================================================
+    const packageSelect = document.getElementById('package-select');
+    document.querySelectorAll('.select-pkg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pkg = btn.getAttribute('data-select-package');
+        packageSelect.value = pkg;
+        document.getElementById('free-demo').scrollIntoView({ behavior: 'smooth' });
+        showToast('Package Selected', `Pre-selected "${pkg}" in the brief form below.`);
+      });
+    });
+
+    const form = document.getElementById('demo-request-form');
+    const briefBox = document.getElementById('brief-confirmation');
+    const briefTextEl = document.getElementById('brief-preview-text');
+    const copyBriefBtn = document.getElementById('copy-brief-btn');
+    const mailtoLink = document.getElementById('mailto-brief-link');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('creator-name').value.trim();
+      const contact = document.getElementById('creator-contact').value.trim();
+      const pkg = packageSelect.value;
+      const link = document.getElementById('voice-link').value.trim() || 'Not provided yet';
+      const notes = document.getElementById('mood-notes').value.trim() || 'Clean, voice-safe creator underscore';
+
+      const formattedBrief =
+`CREATOR AUDIO BRIEF — b4 compositions (Ankit Kumar)
+----------------------------------------------------
+Creator / Channel : ${name}
+Contact Handle    : ${contact}
+Requested Package : ${pkg}
+Video / Voice Link: ${link}
+Mood & Notes      : ${notes}`;
+
+      briefTextEl.textContent = formattedBrief;
+      briefBox.classList.remove('hidden');
+
+      const subject = encodeURIComponent(`Custom Audio / 60s Test Request — ${name}`);
+      const body = encodeURIComponent(formattedBrief);
+      mailtoLink.href = `mailto:?subject=${subject}&body=${body}`;
+
+      showToast('Brief Generated', 'Copy your formatted brief or click "Open in Mail App" to send.');
+    });
+
+    copyBriefBtn.addEventListener('click', () => {
+      const textArea = document.createElement('textarea');
+      textArea.value = briefTextEl.textContent;
+      textArea.style.position = 'fixed';
+      textArea.style.opacity = '0';
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied to Clipboard', 'Paste this brief into your email or DM to Ankit.');
+      } catch (err) {
+        showToast('Copy Ready', 'Please select and copy the brief text manually.', true);
+      }
+      document.body.removeChild(textArea);
+    });
+  </script>
+</body>
+</html>
